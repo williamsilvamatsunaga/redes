@@ -15,7 +15,15 @@ display ospf peer brief
 
 --== SINAL ÓPTICO (RX / TX) ==--
 display transceiver diagnosis interface XGigabitEthernet0/0/1
-display transceiver interface XGigabitEthernet0/0/1 verbose
+display transceiver interface XGigabitEthernet 0/0/23 verbose
 
 --== ROUTING / BGP ==--
 display bgp peer
+
+--== Resetar interfaces ==--
+reset counters interface XGigabitEthernet 0/0/25
+
+--== Visualizar status de erros de interface ==--
+display interface brief
+
+

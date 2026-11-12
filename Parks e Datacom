@@ -28,6 +28,8 @@ request interface gpon 1/1/8 onu 1 reboot
 -- Mostra o status de todas as ONUs da porta GPON --
 show gpon onu status gpon-port 1/1/8
 
+show interface gpon1/2 onu status
+
 -- Exibe a tabela resumida com os niveis de sinal (dBm) das ONUs --
 show gpon onu optical-power gpon-port 1/1/8
 
