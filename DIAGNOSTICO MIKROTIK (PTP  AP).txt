@@ -1,0 +1,35 @@
+==================================================
+       DIAGNOSTICO TORRE MIKROTIK (PTP / AP)
+==================================================
+
+--== 1. VALIDAR PORTAS ETHERNET (PTP / RB) ==--
+/interface ethernet monitor ether1 once
+# Validar: rate: 1Gbps | full-duplex: yes | status: link-ok
+# Se estiver 100Mbps = cabo, conector RJ45 ou PoE com falha
+
+--== 2. VALIDAR ENLACE PTP (WIRELESS) ==--
+/interface wireless registration-table print stats
+# Sinal ideal: -50 a -62 dBm (diferenca max 4 dB entre Ch0/Ch1)
+# CCQ: acima de 85%-90% | Protocolo: nv2
+# Limite real: 802.11n (300M) = ~150M real | AC (866M) = ~350M+ real
+
+--== 3. TESTE DE BANDA ISOLADO (BTEST) ==--
+# Na Torre: Tools > BTest Server > Enabled (desativar apos teste)
+/tool bandwidth-test address=IP_TORRE protocol=udp direction=receive duration=10s user=USER password=PASS
+
+--== 4. DIAGNOSTICO DOS PAINEIS (AP) ==--
+/system resource print
+/interface wireless registration-table print stats
+# Habilitar no WinBox: Tx/Rx CCQ, Signal, Tx/Rx Rate, P-Throughput
+# Cliente Ancora: sinal pior que -70 dBm ou CCQ < 60% trava o painel
+# Saturacao Real: acima de 35-40 clientes simultaneos no mesmo setor
+
+--== 5. ACOES RAPIDAS (MITIGACAO) ==--
+# Bloquear sinal ruim: Wireless > Access List > Signal Range: -72..120
+# Densidade alta (35+): migrar clientes para painel ocioso ou setorizar
+# Sinal ruim (<-70 dBm): abrir OS de campo para realinhamento de CPE
+
+--== 6. TEMPLATE DE REGISTRO NO CHAMADO ==--
+Portas Ethernet (1Gbps), enlace PTP e Bandwidth Test validados sem gargalos.
+Lentidao causada por [X] clientes com sinal critico (<-70 dBm) no Painel [X]
+(encaminhado para realinhamento) e/ou saturacao por excesso de usuarios ([X]+) no Painel [X].

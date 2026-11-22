@@ -16,5 +16,11 @@ show gpon onu pon-power gpon_olt-1/9/3 1
 --== VERIFICAR STATUS DAS ONUS DA PORTA ==--
 show gpon onu state gpon_olt-1/9/3
 
+--== VERIFICAR HISTÓRICO DAS ONUS DA PORTA ==--
+show gpon onu detail-info gpon_onu-1/3/4:19
+
 --== LISTAR ONUS NAO AUTORIZADAS (DESPROVISIONADAS) ==--
 show gpon onu uncfg
+
+--== STATUS DE UMA PORTA XGEI ==--
+show vlan port xgei_<shelf>/<slot>/<port>
