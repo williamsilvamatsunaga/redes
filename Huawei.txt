@@ -26,4 +26,10 @@ reset counters interface XGigabitEthernet 0/0/25
 --== Visualizar status de erros de interface ==--
 display interface brief
 
-
+--== Trocar ou colocar descrição na porta ==--
+system-view
+interface 100GE 0/0/1
+description LINK_TRANSITO_OPERADORA_X_ID12345
+display this
+return
+save
