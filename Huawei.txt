@@ -27,9 +27,22 @@ reset counters interface XGigabitEthernet 0/0/25
 display interface brief
 
 --== Trocar ou colocar descrição na porta ==--
-system-view
+system-view - Entrar no modo config
 interface 100GE 0/0/1
 description LINK_TRANSITO_OPERADORA_X_ID12345
 display this
 return
+save
+
+--== Ver qual é a vlan de transporte do IP ==--
+display ip routing-table 0.0.0.0
+
+--== Ver a community snmp ==--
+display current-configuration | include snmp-agent
+
+--== Criar uma community ==--
+system-view - Entrar no modo config
+snmp-agent community read cipher NOVA_COMMUNITY acl 2016
+display current-configuration | include snmp-agent community - Verificar se uma nova linha foi criada
+quit
 save
